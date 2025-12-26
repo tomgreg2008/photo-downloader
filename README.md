@@ -4,10 +4,10 @@ Download and resize royalty-free photos from multiple sources in one command.
 
 ## Features
 
-- **6 photo sources**: Unsplash, Pexels, Pixabay, Google Images, DuckDuckGo, Yandex
+- **3 royalty-free sources**: Unsplash, Pexels, Pixabay
 - **Automatic resizing** with crop, fit, or stretch modes
 - **Attribution tracking** - generates `credits.txt` with photographer info
-- **No API key required** for DuckDuckGo and Yandex (web-based)
+- **All photos free for commercial use**
 
 ## Quick Start
 
@@ -23,8 +23,11 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Try it out (DuckDuckGo requires no API key)
-python -m photo_downloader -s duckduckgo -q "sunset beach" -z 800x600 -n 3
+# Set up an API key (get one free at unsplash.com/developers)
+export UNSPLASH_ACCESS_KEY=your_key
+
+# Try it out
+python -m photo_downloader -s unsplash -q "sunset beach" -z 800x600 -n 3
 ```
 
 ## Installation
@@ -64,7 +67,7 @@ python -m photo_downloader -s duckduckgo -q "mountains" -n 5 --search-only
 
 | Option | Short | Description |
 |--------|-------|-------------|
-| `--site` | `-s` | Photo source (unsplash, pexels, google, pixabay, duckduckgo, yandex) |
+| `--site` | `-s` | Photo source (unsplash, pexels, pixabay) |
 | `--subject` | `-q` | Search query |
 | `--size` | `-z` | Target size WIDTHxHEIGHT (e.g., 800x600) |
 | `--number` | `-n` | Number of photos (default: 5) |
@@ -88,20 +91,19 @@ python -m photo_downloader -s pexels -q "abstract art" -z 1000x1000 -f fit -n 5
 # Check which providers are configured
 python -m photo_downloader --status
 
-# Google Images with stretch mode
-python -m photo_downloader -s google -q "mountain landscape" -z 1200x800 -f stretch -n 3
+# Pixabay with stretch mode
+python -m photo_downloader -s pixabay -q "mountain landscape" -z 1200x800 -f stretch -n 3
 ```
 
 ## Providers
+
+All providers offer royalty-free photos that are free for commercial use.
 
 | Provider | API Key Required | Rate Limit | License |
 |----------|-----------------|------------|---------|
 | Unsplash | Yes | 50/hr (demo), 5000/hr (prod) | Unsplash License |
 | Pexels | Yes | 200/hr | Pexels License |
 | Pixabay | Yes | 100/min | Pixabay License |
-| Google | Yes (+ CX ID) | 100/day free | UNKNOWN |
-| DuckDuckGo | No | ~60/hr | UNKNOWN |
-| Yandex | No | ~30/hr | UNKNOWN |
 
 ### Getting API Keys
 
@@ -119,8 +121,6 @@ cp .env.example .env
 UNSPLASH_ACCESS_KEY=your_unsplash_key
 PEXELS_API_KEY=your_pexels_key
 PIXABAY_API_KEY=your_pixabay_key
-GOOGLE_API_KEY=your_google_key
-GOOGLE_CX=your_google_cx
 ```
 
 ## Output

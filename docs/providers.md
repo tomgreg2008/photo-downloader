@@ -4,11 +4,13 @@
 
 ### Supported Providers
 
+All providers offer royalty-free photos that are free for commercial use.
+
 | Provider | API Key | Rate Limit | License |
 |----------|---------|------------|---------|
 | Unsplash | `UNSPLASH_ACCESS_KEY` | 50/hr (demo), 5000/hr (prod) | Unsplash License |
 | Pexels | `PEXELS_API_KEY` | 200/hr, 20k/month | Pexels License |
-| Google | `GOOGLE_API_KEY` + `GOOGLE_CX` | 100/day free | UNKNOWN |
+| Pixabay | `PIXABAY_API_KEY` | 100/min | Pixabay License |
 
 ### Unsplash
 
@@ -38,23 +40,19 @@
 - Attribution appreciated but not required
 - Can use commercially
 
-### Google Images
+### Pixabay
 
-**Getting API Keys:**
-1. Go to https://console.cloud.google.com/
-2. Create a project and enable Custom Search API
-3. Create credentials (API key)
-4. Go to https://programmablesearchengine.google.com/
-5. Create a search engine with "Image search" enabled
-6. Copy the Search Engine ID (cx)
+**Getting an API Key:**
+1. Go to https://pixabay.com/api/docs/
+2. Sign up for a free account
+3. Copy your API key from the docs page
 
-**API Documentation:** https://developers.google.com/custom-search/v1/overview
+**API Documentation:** https://pixabay.com/api/docs/
 
 **Notes:**
-- Returns images from across the web
-- License status is UNKNOWN - always verify
-- Limited free tier (100/day)
-- $5 per 1000 queries after free tier
+- Large library of free images
+- Attribution appreciated but not required
+- Can use commercially
 
 ---
 
@@ -62,7 +60,7 @@
 
 ### Adding a New Provider
 
-1. **Create provider file**: Copy `scripts/providers/_template.py` to `scripts/providers/newsite.py`
+1. **Create provider file**: Copy `photo_downloader/providers/_template.py` to `photo_downloader/providers/newsite.py`
 
 2. **Set class attributes**:
 ```python
@@ -72,7 +70,7 @@ class NewSiteProvider(BasePhotoProvider):
     env_keys = ["NEWSITE_API_KEY"]      # Required env vars
     base_url = "https://api.newsite.com"
     rate_limit = RateLimitConfig(requests_per_hour=1000)
-    license_type = LicenseType.UNKNOWN
+    license_type = LicenseType.ROYALTY_FREE  # Must be royalty-free
 ```
 
 3. **Implement abstract methods**:
@@ -151,14 +149,14 @@ class Attribution:
 ### Main Command
 
 ```bash
-python main.py [OPTIONS]
+python -m photo_downloader [OPTIONS]
 ```
 
 ### Options
 
 | Option | Short | Description |
 |--------|-------|-------------|
-| `--site` | `-s` | Photo source (unsplash, pexels, google) |
+| `--site` | `-s` | Photo source (unsplash, pexels, pixabay) |
 | `--subject` | `-q` | Search query |
 | `--size` | `-z` | Target size WIDTHxHEIGHT |
 | `--number` | `-n` | Number of photos (default: 5) |
@@ -174,22 +172,22 @@ python main.py [OPTIONS]
 
 ```bash
 # Basic usage
-python main.py -s unsplash -q "coffee shop" -z 800x600 -n 5
+python -m photo_downloader -s unsplash -q "coffee shop" -z 800x600 -n 5
 
 # Pexels with custom output
-python main.py -s pexels -q "nature" -z 1920x1080 -n 10 -o ./nature_photos
+python -m photo_downloader -s pexels -q "nature" -z 1920x1080 -n 10 -o ./nature_photos
 
-# Google with fit mode
-python main.py -s google -q "abstract art" -z 1000x1000 -f fit -n 3
+# Pixabay with fit mode
+python -m photo_downloader -s pixabay -q "abstract art" -z 1000x1000 -f fit -n 3
 
 # Download only (no resize)
-python main.py -s unsplash -q "cats" -n 5 --no-resize
+python -m photo_downloader -s unsplash -q "cats" -n 5 --no-resize
 
 # Check provider status
-python main.py --status
+python -m photo_downloader --status
 
 # Search only (preview results)
-python main.py -s pexels -q "dogs" -n 10 --search-only
+python -m photo_downloader -s pexels -q "dogs" -n 10 --search-only
 ```
 
 ---
@@ -279,7 +277,7 @@ export UNSPLASH_ACCESS_KEY=your_key_here
 
 - Unsplash: Wait 1 hour or upgrade to production
 - Pexels: Wait 1 hour
-- Google: Wait until next day or pay for more
+- Pixabay: Wait 1 minute
 
 ### "No results found"
 
