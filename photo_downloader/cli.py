@@ -14,6 +14,10 @@ import argparse
 import sys
 from pathlib import Path
 
+# Load .env file automatically
+from dotenv import load_dotenv
+load_dotenv()
+
 from .search import PhotoSearcher, format_results_text
 from .download import PhotoDownloader
 from .resize import ImageResizer, parse_size
