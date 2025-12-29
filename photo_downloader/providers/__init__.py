@@ -4,7 +4,7 @@ Photo Provider Registry with Auto-Discovery.
 This module automatically discovers and registers all provider classes
 in the providers/ directory. To add a new provider:
 
-1. Create a new .py file in this directory (e.g., flickr.py)
+1. Create a new .py file in this directory (e.g., newprovider.py)
 2. Define a class that inherits from BasePhotoProvider
 3. Optionally set PROVIDER_CLASS = YourProviderClass at module level
 4. The provider will be automatically available

@@ -2,7 +2,7 @@
 Base provider interface and common data structures for photo providers.
 
 To add a new provider:
-1. Create a new file in providers/ (e.g., flickr.py)
+1. Create a new file in providers/ (e.g., newprovider.py)
 2. Subclass BasePhotoProvider
 3. Implement: search(), get_download_url(), get_attribution()
 4. Set class attributes: name, display_name, env_keys
@@ -124,18 +124,18 @@ class BasePhotoProvider(ABC):
     Abstract base class for all photo providers.
 
     To create a new provider:
-    1. Create a new file in the providers/ directory (e.g., flickr.py)
+    1. Create a new file in the providers/ directory (e.g., newprovider.py)
     2. Subclass BasePhotoProvider
     3. Implement all abstract methods
     4. Set the class attributes (name, display_name, etc.)
     5. The provider will be auto-discovered on import
 
     Example:
-        class FlickrProvider(BasePhotoProvider):
-            name = "flickr"
-            display_name = "Flickr"
-            env_keys = ["FLICKR_API_KEY"]
-            rate_limit = RateLimitConfig(requests_per_hour=3600)
+        class PexelsProvider(BasePhotoProvider):
+            name = "pexels"
+            display_name = "Pexels"
+            env_keys = ["PEXELS_API_KEY"]
+            rate_limit = RateLimitConfig(requests_per_hour=200)
 
             def search(self, query: str, count: int = 10) -> SearchResult:
                 # Implementation here

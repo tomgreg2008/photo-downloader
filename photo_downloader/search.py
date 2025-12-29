@@ -54,7 +54,7 @@ class PhotoSearcher:
 
         Args:
             query: Search terms (e.g., "cat running in field")
-            provider_name: Provider to search (e.g., "unsplash", "pexels", "google")
+            provider_name: Provider to search (e.g., "unsplash", "pexels", "pixabay")
             count: Number of results to return
             page: Page number for pagination
 

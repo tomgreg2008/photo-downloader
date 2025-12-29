@@ -45,8 +45,7 @@ pip install -e .
 - Python 3.10+
 - requests
 - Pillow
-- duckduckgo_search
-- beautifulsoup4
+- python-dotenv
 
 ## Usage
 
@@ -60,7 +59,7 @@ python -m photo_downloader -s unsplash -q "cats playing" -z 800x600 -n 5
 python -m photo_downloader -s pexels -q "nature" -n 10 --no-resize
 
 # Search only (preview results without downloading)
-python -m photo_downloader -s duckduckgo -q "mountains" -n 5 --search-only
+python -m photo_downloader -s pixabay -q "mountains" -n 5 --search-only
 ```
 
 ### Command Line Options

@@ -95,7 +95,7 @@ def main():
 Examples:
   %(prog)s -s unsplash -q "cat playing" -z 800x600 -n 5
   %(prog)s --site pexels --subject "sunset" --size 1920x1080 --number 10
-  %(prog)s -s google -q "mountain landscape" -z 1200x800 -n 3 --output ./photos
+  %(prog)s -s pexels -q "mountain landscape" -z 1200x800 -n 3 --output ./photos
   %(prog)s --status
         """
     )

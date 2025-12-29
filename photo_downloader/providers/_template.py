@@ -2,7 +2,7 @@
 TEMPLATE: Copy this file to create a new photo provider.
 
 Instructions:
-1. Copy this file to a new name (e.g., flickr.py) - remove the underscore prefix
+1. Copy this file to a new name (e.g., newprovider.py) - remove the underscore prefix
 2. Update the class name and all marked [CHANGE] sections
 3. Implement the abstract methods
 4. The provider will be auto-discovered on next import
@@ -10,7 +10,7 @@ Instructions:
 Example providers to reference:
 - unsplash.py - Shows download tracking requirement
 - pexels.py - Simple implementation
-- google.py - Shows multiple API keys requirement
+- pixabay.py - Another simple implementation
 """
 
 from typing import Dict, Any
